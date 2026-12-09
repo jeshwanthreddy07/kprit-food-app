@@ -1,0 +1,237 @@
+.nonveg {
+  background: var(--gb-bg);
+  padding: 40px 20px 64px;
+  color: var(--gb-text);
+}
+
+.nonveg__container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.nonveg__banner {
+  background: linear-gradient(135deg, #fdf0ec 0%, #fff8f6 100%);
+  border: 1px solid #f2d5cb;
+  border-radius: 22px;
+  padding: 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.nonveg__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gb-meat);
+  background: #ffffff;
+  border: 1px solid #f2d5cb;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.nonveg__title {
+  margin: 12px 0 8px;
+  font-size: clamp(1.7rem, 2.5vw + 0.5rem, 2.5rem);
+  line-height: 1.15;
+  color: #6b1f10;
+}
+
+.nonveg__subtitle {
+  margin: 0;
+  color: var(--gb-muted);
+  max-width: 600px;
+}
+
+.nonveg__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gb-meat);
+}
+
+.nonveg__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.nonveg__filter-btn {
+  border: 1px solid var(--gb-border);
+  background: #ffffff;
+  color: var(--gb-text);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nonveg__filter-btn:hover {
+  border-color: var(--gb-meat);
+  color: var(--gb-meat);
+}
+
+.nonveg__filter-btn.is-active {
+  background: var(--gb-meat);
+  border-color: var(--gb-meat);
+  color: #ffffff;
+}
+
+.nonveg__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.nonveg__card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #f0e1dc;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nonveg__card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gb-shadow);
+}
+
+.nonveg__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fdf6f4;
+  overflow: hidden;
+}
+
+.nonveg__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.nonveg__card:hover .nonveg__img {
+  transform: scale(1.04);
+}
+
+.nonveg__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gb-meat);
+  background: rgba(255, 255, 255, 0.94);
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nonveg__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.nonveg__cat {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gb-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.nonveg__name {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.3;
+}
+
+.nonveg__pack {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--gb-muted);
+}
+
+.nonveg__card-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nonveg__price {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gb-meat);
+}
+
+.nonveg__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gb-meat);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(140, 45, 25, 0.18);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.nonveg__btn:hover {
+  background: #6b1f10;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(140, 45, 25, 0.26);
+}
+
+.nonveg__btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(140, 45, 25, 0.18);
+}
+
+.nonveg__btn:focus-visible {
+  outline: 2px solid var(--gb-meat);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+  .nonveg__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .nonveg {
+    padding: 28px 16px 48px;
+  }
+
+  .nonveg__banner {
+    padding: 22px;
+  }
+
+  .nonveg__grid {
+    grid-template-columns: 1fr;
+  }
+}
