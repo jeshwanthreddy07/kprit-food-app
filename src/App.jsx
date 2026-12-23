@@ -114,7 +114,7 @@ function App() {
               </NavLink>
               {user ? (
               <>
-                <span>Welcome {user.email)}</span>
+                <span>Welcome {user.email}</span>
 		           <button onClick={logoutLogics}>Logout</button>
                </>
             ):  (
