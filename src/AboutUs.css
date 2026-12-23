@@ -16,7 +16,9 @@
 }
 
 .about__eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -97,9 +99,14 @@
 }
 
 .about__card-icon {
-  font-size: 1.8rem;
-  display: inline-block;
-  margin-bottom: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gb-green-soft);
+  color: var(--gb-green);
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 12px;
 }
 
 .about__card-title {
@@ -182,6 +189,9 @@
 }
 
 .about__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 10px 18px;
   border-radius: 999px;
   text-decoration: none;

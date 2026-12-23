@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
+import { CheckCircle2, Leaf, Plus } from "lucide-react";
 import { addToCart } from "./CartSlice";
 import "./Veg.css";
 
@@ -110,16 +111,19 @@ const Veg = ({ onAddToCart }) => {
       <div className="veg__container">
         <header className="veg__banner">
           <div>
-            <span className="veg__eyebrow">Fresh Produce Aisle</span>
+            <span className="veg__eyebrow">
+              <Leaf size={14} aria-hidden="true" />
+              Fresh Produce Aisle
+            </span>
             <h1 className="veg__title">Farm-Fresh Vegetables &amp; Greens</h1>
             <p className="veg__subtitle">
               Picked before dawn from partner growers, gently washed, and packed without wax coatings.
             </p>
           </div>
           <div className="veg__highlights">
-            <span>✓ Zero artificial ripening</span>
-            <span>✓ Morning farm dispatch</span>
-            <span>✓ Exact digital weight</span>
+            <span><CheckCircle2 size={16} aria-hidden="true" /> Zero artificial ripening</span>
+            <span><CheckCircle2 size={16} aria-hidden="true" /> Morning farm dispatch</span>
+            <span><CheckCircle2 size={16} aria-hidden="true" /> Exact digital weight</span>
           </div>
         </header>
 
@@ -164,6 +168,7 @@ const Veg = ({ onAddToCart }) => {
                       onAddToCart?.(item);
                     }}
                   >
+                    <Plus size={15} aria-hidden="true" />
                     Add to Cart
                   </button>
                 </div>

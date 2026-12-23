@@ -1,5 +1,20 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import {
+  ArrowRight,
+  Drumstick,
+  Info,
+  Leaf,
+  Plus,
+  ShieldCheck,
+  Snowflake,
+  Sprout,
+  UtensilsCrossed,
+  Wheat,
+  Zap,
+} from "lucide-react";
+import { addToCart } from "./CartSlice";
 import "./Home.css";
 
 const featuredCombos = [
@@ -47,22 +62,22 @@ const featuredCombos = [
 
 const promises = [
   {
-    icon: "🌾",
+    Icon: Wheat,
     title: "Harvested at Dawn",
     text: "Leafy greens and seasonal produce leave partner farms before sunrise for peak crunch.",
   },
   {
-    icon: "❄️",
+    Icon: Snowflake,
     title: "Zero-Freeze Cold Chain",
     text: "Meats and seafood stay chilled between 0°C and 4°C from butcher block to doorstep.",
   },
   {
-    icon: "⚡",
+    Icon: Zap,
     title: "90-Minute Express Slots",
     text: "Choose morning, afternoon, or evening delivery windows that match your meal prep.",
   },
   {
-    icon: "💯",
+    Icon: ShieldCheck,
     title: "No-Questions Replacement",
     text: "Not happy with weight or freshness? We replace or refund instantly on the spot.",
   },
@@ -90,12 +105,22 @@ const testimonials = [
 ];
 
 const Home = ({ onAddToCart = () => {} }) => {
+  const dispatch = useDispatch();
+
+  const handleAddCombo = (combo) => {
+    dispatch(addToCart(combo));
+    onAddToCart(combo);
+  };
+
   return (
     <main className="home">
       <section className="home__hero">
         <div className="home__hero-inner">
           <div className="home__hero-copy">
-            <span className="home__badge">Farm-to-Kitchen · Same-Day Delivery</span>
+            <span className="home__badge">
+              <Sprout size={15} aria-hidden="true" />
+              Farm-to-Kitchen · Same-Day Delivery
+            </span>
             <h1 className="home__hero-title">
               Crisp Harvests &amp; Butcher-Fresh Cuts in One Basket
             </h1>
@@ -105,12 +130,15 @@ const Home = ({ onAddToCart = () => {} }) => {
             </p>
             <div className="home__hero-actions">
               <Link to="/veg" className="home__cta home__cta--primary">
+                <Leaf size={17} aria-hidden="true" />
                 Shop Fresh Veg
               </Link>
               <Link to="/nonveg" className="home__cta home__cta--secondary">
+                <Drumstick size={17} aria-hidden="true" />
                 Explore Non-Veg Cuts
               </Link>
               <Link to="/aboutus" className="home__cta home__cta--ghost">
+                <Info size={17} aria-hidden="true" />
                 Our Story
               </Link>
             </div>
@@ -148,7 +176,9 @@ const Home = ({ onAddToCart = () => {} }) => {
           <div className="home__aisles">
             <article className="home__aisle home__aisle--veg">
               <div className="home__aisle-top">
-                <span className="home__aisle-icon" aria-hidden="true">🥬</span>
+                <span className="home__aisle-icon" aria-hidden="true">
+                  <Leaf size={26} />
+                </span>
                 <span className="home__aisle-pill">30+ Seasonal Picks</span>
               </div>
               <h3>Farm-Fresh Vegetables</h3>
@@ -157,13 +187,15 @@ const Home = ({ onAddToCart = () => {} }) => {
                 picked within 24 hours of delivery.
               </p>
               <Link to="/veg" className="home__aisle-link">
-                Visit Veg Market →
+                Visit Veg Market <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </article>
 
             <article className="home__aisle home__aisle--nonveg">
               <div className="home__aisle-top">
-                <span className="home__aisle-icon" aria-hidden="true">🥩</span>
+                <span className="home__aisle-icon" aria-hidden="true">
+                  <UtensilsCrossed size={26} />
+                </span>
                 <span className="home__aisle-pill">Cut to Order</span>
               </div>
               <h3>Fresh Non-Veg &amp; Seafood</h3>
@@ -172,7 +204,7 @@ const Home = ({ onAddToCart = () => {} }) => {
                 and coastal catch packed in vacuum trays.
               </p>
               <Link to="/nonveg" className="home__aisle-link">
-                Visit Butcher &amp; Catch →
+                Visit Butcher &amp; Catch <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </article>
           </div>
@@ -207,9 +239,9 @@ const Home = ({ onAddToCart = () => {} }) => {
                     <button
                       type="button"
                       className="home__combo-btn"
-                      onClick={() => onAddToCart(combo)}
+                      onClick={() => handleAddCombo(combo)}
                     >
-                      + Add
+                      <Plus size={15} aria-hidden="true" /> Add
                     </button>
                   </div>
                 </div>
@@ -227,13 +259,13 @@ const Home = ({ onAddToCart = () => {} }) => {
           </div>
 
           <div className="home__promises">
-            {promises.map((item) => (
-              <article key={item.title} className="home__promise">
+            {promises.map(({ Icon, title, text }) => (
+              <article key={title} className="home__promise">
                 <span className="home__promise-icon" aria-hidden="true">
-                  {item.icon}
+                  <Icon size={24} />
                 </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </article>
             ))}
           </div>

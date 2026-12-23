@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { CheckCircle2, Drumstick, Plus } from "lucide-react";
+import { addToCart } from "./CartSlice";
 import "./NonVeg.css";
 
 const nonVegCategories = ["All", "Poultry", "Mutton & Lamb", "Seafood", "Ready to Cook"];
@@ -96,6 +99,7 @@ const products = [
 
 const NonVeg = ({ onAddToCart = () => {} }) => {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const dispatch = useDispatch();
 
   const filteredProducts =
     selectedCategory === "All"
@@ -107,16 +111,19 @@ const NonVeg = ({ onAddToCart = () => {} }) => {
       <div className="nonveg__container">
         <header className="nonveg__banner">
           <div>
-            <span className="nonveg__eyebrow">Butcher &amp; Cold-Chain Catch</span>
+            <span className="nonveg__eyebrow">
+              <Drumstick size={14} aria-hidden="true" />
+              Butcher &amp; Cold-Chain Catch
+            </span>
             <h1 className="nonveg__title">Fresh Non-Veg, Poultry &amp; Seafood</h1>
             <p className="nonveg__subtitle">
               Cut to order inside temperature-controlled rooms, vacuum-sealed, and delivered chilled at 0°C–4°C.
             </p>
           </div>
           <div className="nonveg__highlights">
-            <span>✓ Never frozen, always chilled</span>
-            <span>✓ 150+ quality &amp; hygiene checks</span>
-            <span>✓ Net weight after cleaning</span>
+            <span><CheckCircle2 size={16} aria-hidden="true" /> Never frozen, always chilled</span>
+            <span><CheckCircle2 size={16} aria-hidden="true" /> 150+ quality &amp; hygiene checks</span>
+            <span><CheckCircle2 size={16} aria-hidden="true" /> Net weight after cleaning</span>
           </div>
         </header>
 
@@ -156,8 +163,12 @@ const NonVeg = ({ onAddToCart = () => {} }) => {
                   <button
                     type="button"
                     className="nonveg__btn"
-                    onClick={() => onAddToCart(item)}
+                    onClick={() => {
+                      dispatch(addToCart(item));
+                      onAddToCart(item);
+                    }}
                   >
+                    <Plus size={15} aria-hidden="true" />
                     Add to Cart
                   </button>
                 </div>

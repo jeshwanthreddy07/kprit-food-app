@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { Drumstick, FlaskConical, Info, Leaf, PackageCheck, Sprout } from "lucide-react";
 import "./AboutUs.css";
 
 const stats = [
@@ -11,17 +12,17 @@ const stats = [
 
 const values = [
   {
-    icon: "🌱",
+    Icon: Sprout,
     title: "Direct Grower Partnerships",
     text: "We buy straight from small-holder farms across Karnataka, Tamil Nadu, and Maharashtra—paying fair farm-gate prices without middlemen.",
   },
   {
-    icon: "🧪",
+    Icon: FlaskConical,
     title: "FSSAI & Residue Tested",
     text: "Every batch of produce is screened for chemical residue, and all poultry and mutton lots are certified antibiotic-residue free.",
   },
   {
-    icon: "📦",
+    Icon: PackageCheck,
     title: "Eco-Minded Packaging",
     text: "Vegetables arrive in breathable kraft crates while non-veg cuts travel in leak-proof, food-grade vacuum trays.",
   },
@@ -50,7 +51,10 @@ const AboutUs = () => {
     <section className="about" id="about">
       <div className="about__container">
         <header className="about__header">
-          <span className="about__eyebrow">About GreenBasket</span>
+          <span className="about__eyebrow">
+            <Info size={14} aria-hidden="true" />
+            About GreenBasket
+          </span>
           <h1 className="about__title">Honest Food, From Soil &amp; Sea to Your Kitchen</h1>
           <p className="about__lead">
             Founded in 2018 as a neighborhood produce stall, GreenBasket was built to solve one
@@ -71,13 +75,13 @@ const AboutUs = () => {
         <div className="about__section">
           <h2 className="about__subheading">What Guides Every Order</h2>
           <div className="about__grid">
-            {values.map((item) => (
-              <article key={item.title} className="about__card">
+            {values.map(({ Icon, title, text }) => (
+              <article key={title} className="about__card">
                 <span className="about__card-icon" aria-hidden="true">
-                  {item.icon}
+                  <Icon size={24} />
                 </span>
-                <h3 className="about__card-title">{item.title}</h3>
-                <p className="about__card-text">{item.text}</p>
+                <h3 className="about__card-title">{title}</h3>
+                <p className="about__card-text">{text}</p>
               </article>
             ))}
           </div>
@@ -107,9 +111,11 @@ const AboutUs = () => {
           </div>
           <div className="about__contact-actions">
             <Link to="/veg" className="about__cta about__cta--green">
+              <Leaf size={16} aria-hidden="true" />
               Browse Veg
             </Link>
             <Link to="/nonveg" className="about__cta about__cta--meat">
+              <Drumstick size={16} aria-hidden="true" />
               Browse Non-Veg
             </Link>
           </div>
